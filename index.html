@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom Naturals</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      background: #ffe3e3; /* calm romantic gradient */ /* calm sensual blush */ /* brighter hot base */
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1503342394128-c104d54dba01') center/cover no-repeat;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(200, 80, 120, 0.25); /* soft romantic overlay */ /* softer sensual overlay */ /* hotter neon overlay */
+    }
+
+    header h1 {
+      font-size: 3rem;
+      z-index: 2;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      z-index: 2;
+      max-width: 600px;
+      animation: fadeIn 1.6s ease forwards;
+    }
+
+    .section {
+      padding: 80px 10%;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .product-card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(255, 0, 120, 0.25); /* glowing card */
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #ff0066, #ff8c00) /* neon hot */;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    /* Shopping cart modal */
+    #cartModal {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 360px;
+      height: 100vh;
+      background: white;
+      box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+      padding: 30px;
+      transition: right 0.4s ease;
+      z-index: 999;
+    }
+
+    #cartModal.open {
+      right: 0;
+    }
+
+    /* Contact form */
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    /* Reviews */
+    .review {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    footer {
+      background: linear-gradient(45deg, #ff0066, #ff4b00) /* hotter footer */;
+      color: white;
+      padding: 40px 10%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bloom Naturals</h1>
+    <p>Indulge in nature's sensual elegance. Hand-crafted perfumes inspired by purity, passion, and luxury.</p>
+  </header>
+
+  <!-- Model With Perfume Section -->
+  <section class="section fade-in" style="text-align:center; padding-top:40px;">
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df"" 
+         alt="Model with Perfume" 
+         style="width:100%; max-width:700px; border-radius:20px; box-shadow:0 12px 30px rgba(255,0,120,0.35);">
+    <h2 style="font-size:2.4rem; margin-top:25px; color:#ff0066;">Sensual. Bold. Unforgettable.</h2>
+    <p style="max-width:700px; margin:auto; font-size:1.2rem; color:#333;">The essence of Bloom Naturals captured in a single moment. Discover the passion behind every bottle.</p>
+  </section>
+
+  <section class="section fade-in">
+    <h2 style="text-align:center; font-size:2.6rem; margin-bottom:50px;">Our Signature Scents</h2>
+    <div class="products">
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1612801785368-95d5097cecc4" />
+        <h3>Wild Blossom</h3>
+        <p>Floral • Fresh • Romantic</p>
+        <button class="btn" onclick="addToCart('Wild Blossom', 59)">Buy Now - $59</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1b3" />
+        <h3>Amber Silk</h3>
+        <p>Warm • Seductive • Deep</p>
+        <button class="btn" onclick="addToCart('Amber Silk', 72)">Buy Now - $72</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93f1" />
+        <h3>Ocean Whisper</h3>
+        <p>Clean • Crisp • Refreshing</p>
+        <button class="btn" onclick="addToCart('Ocean Whisper', 64)">Buy Now - $64</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section fade-in">
+    <h2 style="text-align:center; font-size:2.4rem; margin-bottom:30px;">Customer Reviews</h2>
+
+    <div class="review">
+      <strong>⭐️⭐️⭐️⭐️⭐️ Maria R.</strong>
+      <p>"Wild Blossom is my new favorite perfume ever. Soft, sexy, unforgettable!"</p>
+    </div>
+
+    <div class="review">
+      <strong>⭐️⭐️⭐️⭐️⭐️ Jasmine K.</strong>
+      <p>"Amber Silk smells like pure luxury. I get compliments every day."</p>
+    </div>
+
+    <div class="review">
+      <strong>⭐️⭐️⭐️⭐️⭐️ Chloe M.</strong>
+      <p>"Ocean Whisper is clean, elegant, and lasts all day. Amazing quality!"</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section fade-in">
+    <h2 style="text-align:center; font-size:2.4rem; margin-bottom:30px;">Contact Us</h2>
+
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cartModal">
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p><strong>Total: $<span id="cartTotal">0</span></strong></p>
+    <button class="btn" onclick="toggleCart()">Close</button>
+  </div>
+
+  <footer>
+    <p>Bloom Naturals © 2025 — Pure. Elegant. You.</p>
+  </footer>
+
+  <script>
+    const cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+      toggleCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cartItems');
+      const totalElement = document.getElementById('cartTotal');
+      cartList.innerHTML = '';
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - $${item.price}`;
+        cartList.appendChild(li);
+      });
+
+      totalElement.textContent = total;
+    }
+
+    function toggleCart() {
+      document.getElementById('cartModal').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
